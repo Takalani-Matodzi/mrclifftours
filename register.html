@@ -1,0 +1,431 @@
+<!doctype html> 
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Register - Mr Cliff Tours</title>
+<style>
+:root{
+  --navy:#001F3F;
+  --gold:#FFD700;
+  --accent:#007B7F;
+  --error:#dc3545;
+  --success:#28a745;
+}
+body{font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif;background:#f6f7f9;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;}
+.card{background:#fff;padding:28px;border-radius:10px;width:100%;max-width:720px;box-shadow:0 6px 18px rgba(0,0,0,0.08);border-left:6px solid var(--gold);}
+h1{margin:0 0 12px;color:var(--navy);}
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 26px;
+}
+
+label{font-size:13px;color:#333;}
+input, textarea, select{padding:10px;border:1px solid #ccc;border-radius:6px;font-size:14px;width:100%;}
+textarea{resize:vertical;min-height:90px;}
+.full {
+  grid-column: 1 / -1;
+}
+
+.actions{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;grid-column:1 / -1;}
+.btn{background:var(--navy);color:#fff;padding:10px 14px;border:none;border-radius:6px;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;gap:8px;min-width:140px;}
+.btn:disabled{opacity:0.6;cursor:not-allowed;}
+.btn.secondary{background:var(--gold);color:#001F3F;}
+.note{font-size:13px;color:#666;margin-top:8px;}
+.small{font-size:13px;color:#666;}
+a.link{color:var(--accent);text-decoration:none;}
+@media(max-width:720px){
+  form {
+    grid-template-columns:1fr;
+    gap:16px 0; 
+  }
+}
+
+body {
+  background: url('images/slide7.jpeg') center/cover no-repeat fixed;
+  backdrop-filter: blur(8px);
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  filter: blur(6px);
+  z-index: -1;
+}
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #001F3F;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+.back-button:hover {
+  background: white;
+  transform: translateX(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.success-modal .modal-content { border-left: 6px solid var(--success); }
+.error-modal .modal-content { border-left: 6px solid var(--error); }
+.modal-buttons { display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+.modal-btn { padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 15px; cursor: pointer; transition: all 0.2s ease; border: none; min-width: 140px; text-align: center; display: inline-block; }
+.modal-btn.primary { background: var(--navy); color: white; }
+.modal-btn.secondary { background: var(--gold); color: var(--navy); }
+.modal-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+.spinner { width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: white; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 9998; }
+.loading-card { background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-left: 6px solid var(--gold); }
+.loading-card .spinner { width: 40px; height: 40px; border-width: 4px; margin: 0 auto 15px; }
+
+@media(max-width: 600px){
+  .modal-content { padding: 24px 20px; margin: 20px; }
+  .modal-buttons { flex-direction: column; gap: 10px; }
+  .modal-btn { min-width: 100%; padding: 12px 20px; }
+}
+
+.error-icon { font-size: 48px; margin-bottom: 16px; color: var(--error); }
+
+.terms {
+  display: flex;
+  align-items: center;     
+  gap: 8px;               
+  flex-wrap: nowrap;        
+}
+
+.terms input[type="checkbox"] {
+  vertical-align: middle;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.terms label {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 13px;
+  white-space: nowrap;      
+}
+
+@media(max-width: 600px){
+  .card {
+    padding: 50px 20px 20px 20px; 
+    max-width: 95%;
+    margin: 15px auto;
+  }
+
+  form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  form > div,
+  .full {
+    width: 100% !important;
+    margin-bottom: 12px;
+  }
+
+  label {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  input, textarea, select {
+    width: 100% !important;
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .terms {
+    flex-direction: row;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .terms label {
+    white-space: normal;
+  }
+
+  .back-button {
+    top: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-btn {
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<a href="login.html" class="back-button">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M19 12H5M12 19l-7-7 7-7"/>
+</svg>
+</a>
+
+
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <h3 style="color: var(--navy); margin: 15px 0 5px;">Registering...</h3>
+    <p style="color: #666; font-size: 14px;">Please wait while we create your account</p>
+  </div>
+</div>
+
+<div class="box">
+  <div class="card">
+    <h1>Create an account</h1>
+    <p class="note">Fill in your details. Passwords are stored securely.</p>
+
+    <form id="registerForm" method="post" action="register.php" novalidate>
+      <div>
+        <label for="full_name">Full name *</label>
+        <input id="full_name" name="full_name" required />
+      </div>
+      <div>
+        <label for="phone">Phone number *</label>
+        <input id="phone" name="phone" required />
+      </div>
+      <div>
+        <label for="email">Email address *</label>
+        <input id="email" name="email" type="email" required />
+      </div>
+      <div>
+        <label for="id_number">ID / Passport number *</label>
+        <input id="id_number" name="id_number" />
+      </div>
+      <div class="full">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" required></textarea>
+      </div>
+      <div>
+        <label for="password">Password *</label>
+        <input id="password" name="password" type="password" required minlength="8" />
+      </div>
+      <div>
+        <label for="confirm_password">Confirm Password *</label>
+        <input id="confirm_password" type="password" required minlength="8" />
+      </div>
+      <input type="hidden" name="referral_code" id="referral_code">
+
+   <div class="terms">
+  <input type="checkbox" id="terms" name="terms" required>
+  <label for="terms">
+    By creating an account you agree to our 
+    <a class="link" href="terms.html" target="_blank">Terms and Conditions</a>.
+  </label>
+</div>
+
+
+
+      <div class="actions full">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="submit" class="btn" id="submitBtn">
+            <span id="btnText">Create account</span>
+            <div id="btnSpinner" class="spinner" style="display: none;"></div>
+          </button>
+          <a class="link" href="login.html">Already have an account? Login</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="successModal" class="modal success-modal">
+  <div class="modal-content">
+    <h2 style="color: var(--navy); margin-top: 0 0 16px 0;">✅ Registration Successful</h2>
+    <p id="successMessage" style="color: #333; font-size: 15px; line-height: 1.5; margin-bottom: 24px;"></p>
+    <div class="modal-buttons">
+      <a href="verify.php" class="modal-btn primary">Verify Account</a>
+      <button id="closeSuccessModal" class="modal-btn secondary">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="errorModal" class="modal error-modal">
+  <div class="modal-content">
+    <div class="error-icon">⚠️</div>
+    <h2 style="color: var(--error); margin-top: 0 0 16px 0;">Error</h2>
+    <p id="errorMessage" style="color: #333; font-size: 15px; line-height: 1.5; margin-bottom: 24px;"></p>
+    <div class="modal-buttons">
+      <button id="closeErrorModal" class="modal-btn secondary">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="validationModal" class="modal error-modal">
+  <div class="modal-content">
+    <div class="error-icon">⚠️</div>
+    <h2 style="color: var(--error); margin-top: 0 0 16px 0;">Validation Error</h2>
+    <p id="validationMessage" style="color: #333; font-size: 15px; line-height: 1.5; margin-bottom: 24px;"></p>
+    <div class="modal-buttons">
+      <button id="closeValidationModal" class="modal-btn secondary">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="networkModal" class="modal error-modal">
+  <div class="modal-content">
+    <div class="error-icon">📡</div>
+    <h2 style="color: var(--error); margin-top: 0 0 16px 0;">Network Error</h2>
+    <p id="networkMessage" style="color: #333; font-size: 15px; line-height: 1.5; margin-bottom: 24px;">Please check your internet connection and try again.</p>
+    <div class="modal-buttons">
+      <button id="closeNetworkModal" class="modal-btn secondary">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('registerForm');
+const submitBtn = document.getElementById('submitBtn');
+const btnText = document.getElementById('btnText');
+const btnSpinner = document.getElementById('btnSpinner');
+const loadingOverlay = document.getElementById('loadingOverlay');
+
+const successModal = document.getElementById('successModal');
+const errorModal = document.getElementById('errorModal');
+const validationModal = document.getElementById('validationModal');
+const networkModal = document.getElementById('networkModal');
+
+const successMessage = document.getElementById('successMessage');
+const errorMessage = document.getElementById('errorMessage');
+const validationMessage = document.getElementById('validationMessage');
+
+const closeSuccessModal = document.getElementById('closeSuccessModal');
+const closeErrorModal = document.getElementById('closeErrorModal');
+const closeValidationModal = document.getElementById('closeValidationModal');
+const closeNetworkModal = document.getElementById('closeNetworkModal');
+
+closeSuccessModal.onclick = ()=> successModal.style.display='none';
+closeErrorModal.onclick = ()=> errorModal.style.display='none';
+closeValidationModal.onclick = ()=> validationModal.style.display='none';
+closeNetworkModal.onclick = ()=> networkModal.style.display='none';
+window.onclick = (e)=> { if(e.target.classList.contains('modal')) e.target.style.display='none'; }
+
+function showLoading(){ submitBtn.disabled=true; btnText.textContent='Registering...'; btnSpinner.style.display='block'; loadingOverlay.style.display='flex'; }
+function hideLoading(){ submitBtn.disabled=false; btnText.textContent='Create account'; btnSpinner.style.display='none'; loadingOverlay.style.display='none'; }
+
+
+function validateForm(){
+  const pw = document.getElementById('password').value;
+  const cpw = document.getElementById('confirm_password').value;
+  const terms = document.getElementById('terms').checked;
+  const phone = document.getElementById('phone').value.trim();
+  const id_number = document.getElementById('id_number').value.trim();
+
+  if(!pw || pw.length<8){ validationMessage.textContent='Password must be at least 8 characters.'; showModal(validationModal); return false; }
+  if(pw!==cpw){ validationMessage.textContent='Passwords do not match.'; showModal(validationModal); return false; }
+  if(!terms){ validationMessage.textContent='You must agree to the Terms and Conditions.'; showModal(validationModal); return false; }
+  if(!/^\d{10,15}$/.test(phone)){ validationMessage.textContent='Phone number must contain 10-15 digits only.'; showModal(validationModal); return false; }
+  if(!/^\d{6,20}$/.test(id_number)){ validationMessage.textContent='ID / Passport number seems invalid.'; showModal(validationModal); return false; }
+  return true;
+}
+
+function showModal(modal){ hideAllModals(); modal.style.display='flex'; }
+function hideAllModals(){ successModal.style.display='none'; errorModal.style.display='none'; validationModal.style.display='none'; networkModal.style.display='none'; }
+
+
+const params = new URLSearchParams(window.location.search);
+const ref = params.get('ref');
+if(ref) document.getElementById('referral_code').value=ref;
+
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirm_password');
+function checkPasswordMatch(){
+  if(password.value && confirmPassword.value && password.value!==confirmPassword.value){ password.style.borderColor=confirmPassword.style.borderColor='var(--error)'; }
+  else{ password.style.borderColor=confirmPassword.style.borderColor='#ccc'; }
+}
+password.addEventListener('input', checkPasswordMatch);
+confirmPassword.addEventListener('input', checkPasswordMatch);
+
+
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+  if(!validateForm()) return;
+
+  showLoading();
+  const formData = new FormData(this);
+  try{
+    const res = await fetch(this.action, { method:'POST', body:formData });
+    const data = await res.json();
+    hideLoading();
+
+    if(data.status==='success'){ successMessage.innerHTML=data.message; showModal(successModal); }
+    else{ errorMessage.innerHTML=data.message; showModal(errorModal); }
+  }catch(err){
+    hideLoading();
+    showModal(networkModal);
+  }
+});
+</script>
+
+</body>
+</html>
